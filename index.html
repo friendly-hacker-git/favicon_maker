@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- Made with Open Code (AI) for the world -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <base />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> </title>
+  <!-- Made with Open Code (AI) for the world -->
+  <!-- This is a redirect page. The actual tool is in the "Favicon Maker/" subdirectory. -->
+  <!-- This modular structure allows combining multiple projects. Users can replace this -->
+  <!-- redirect with their own overview page or modify the redirect target as needed. -->
+  <meta http-equiv="refresh" content="0; url=Favicon%20Maker/">
+  <link rel="canonical" href="Favicon%20Maker/">
+
+  <!-- Favicon stuff -->
+  <link rel="shortcut icon" href="systemdata/images/Favicon/favicon.ico">
+  <link rel="icon" type="image/png" href="systemdata/images/Favicon/favicon.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="systemdata/images/Favicon/favicon128.png" sizes="128x128">
+  <link rel="icon" type="image/png" href="systemdata/images/Favicon/favicon192.png" sizes="192x192">
+  <link rel="apple-touch-icon" sizes="180x180" href="systemdata/images/Favicon/apple-touch-icon.png">
+  <meta name="msapplication-TileColor" content="#000000">
+  <meta name="msapplication-TileImage" content="systemdata/images/Favicon/mstile-144x144.png">
+  <meta name="msapplication-square150x150logo" content="systemdata/images/Favicon/mstile-150x150.png">
+  <meta name="theme-color" content="#000000">
+  <meta name="msapplication-navbutton-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- Sets the saved color scheme BEFORE the page is drawn (prevents a brief
+       flash of the wrong color). Without a saved choice the browser default applies; the fallback stays "dark". -->
+  <script type="text/javascript">
+    (function(){
+      var theme = localStorage.getItem('fb-thema');
+      if (!theme) {
+        theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <!-- CSS: this ONE file loads the whole page style. -->
+  <link rel="stylesheet" href="systemdata/css/base.layout.css?v=5" type="text/css" media="all"  />
+</head>
+<body class="no-js tmpl-index html-default layout-1col_3 lang-en page-favicon">
+
+  <script type="text/javascript">document.body.className=(document.body.className.replace(/(\s|^)no-js(\s|$)/, '$1$2') + ' js').replace(/^\s+|\s+$/g, "");</script>
+  <a id="top" class="skiplink-anchor"></a>
+
+  <noscript class="jswarn-global jsremove">
+    <div>
+      <strong>JavaScript appears to be disabled in your browser.</strong><br />You must enable JavaScript in your browser to use all features of this website.
+    </div>
+  </noscript>
+
+  <div class="ym-column">
+  <div class="ym-col3" role="main">
+  <div class="ym-cbox ym-clearfix">
+  <div class="ym-contain-fl">
+    <a id="content" name="content" class="skiplink-anchor"></a>
+
+    <!-- Header: centered title, theme toggle on the right. -->
+    <header class="page-header status-header">
+      <h1 class="page-title status-title">Favicon Maker</h1>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color scheme">
+        <img class="theme-icon theme-moon" src="systemdata/images/Buttons_etc/moon.svg" alt="" />
+        <img class="theme-icon theme-sun"  src="systemdata/images/Buttons_etc/sun.svg"  alt="" />
+      </button>
+    </header>
+
+    <div class="item-page">
+      <h1 class="page-title"></h1>
+      <p class="hinweis">Loading… <a href="Favicon%20Maker/">Click here if nothing happens after 5 seconds.</a></p>
+      <footer class="page-footer">
+        Made with Open Code (AI) for the world
+      </footer>
+    </div>
+
+  </div>
+  </div>
+  </div>
+  </div>
+    <!-- IE6 and IE7 column clearing to simulate equal height -->
+    <div class="ym-ie-clearing">&nbsp;</div>
+
+  <!-- Toggle script for the color scheme (dark / light). -->
+  <script type="text/javascript">
+    (function(){
+      var btn = document.getElementById('theme-toggle');
+      btn.addEventListener('click', function(){
+        var html = document.documentElement;
+        var next = (html.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        try { localStorage.setItem('fb-thema', next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
