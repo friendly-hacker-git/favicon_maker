@@ -344,10 +344,12 @@ function i18n_lt_available() {
     $now = time();
     $c   = isset($_SESSION['i18n_lt_ok']) ? $_SESSION['i18n_lt_ok'] : null;
     /* "OK" stays cached 30 minutes (the check is slow when the service
-       throttles); a FAILURE is re-checked after only
-       2 minutes, so a temporary spike is not reported as an ongoing
-       outage for long (the "no service available" message). */
-    $ttl = ($c && !empty($c['ok'])) ? 1800 : 120;
+       throttles); a FAILURE is re-checked after only 20 seconds
+       (standard fix 2026-11-28, first applied in Open Code Contingent):
+       a temporary spike - e.g. a DNS hiccup of
+       api.mymemory.translated.net - must not be reported as an ongoing
+       outage for minutes ("no service available"). */
+    $ttl = ($c && !empty($c['ok'])) ? 1800 : 20;
     if ($c && ($now - $c['t']) < $ttl) {
         return !empty($c['ok']);
     }
@@ -376,10 +378,12 @@ function i18n_mymemory_available() {
     $now = time();
     $c   = isset($_SESSION['i18n_mm_ok']) ? $_SESSION['i18n_mm_ok'] : null;
     /* "OK" stays cached 30 minutes (the check is slow when the service
-       throttles); a FAILURE is re-checked after only
-       2 minutes, so a temporary spike is not reported as an ongoing
-       outage for long (the "no service available" message). */
-    $ttl = ($c && !empty($c['ok'])) ? 1800 : 120;
+       throttles); a FAILURE is re-checked after only 20 seconds
+       (standard fix 2026-11-28, first applied in Open Code Contingent):
+       a temporary spike - e.g. a DNS hiccup of
+       api.mymemory.translated.net - must not be reported as an ongoing
+       outage for minutes ("no service available"). */
+    $ttl = ($c && !empty($c['ok'])) ? 1800 : 20;
     if ($c && ($now - $c['t']) < $ttl) {
         return !empty($c['ok']);
     }
@@ -404,10 +408,12 @@ function i18n_google_available() {
     $now = time();
     $c   = isset($_SESSION['i18n_gg_ok']) ? $_SESSION['i18n_gg_ok'] : null;
     /* "OK" stays cached 30 minutes (the check is slow when the service
-       throttles); a FAILURE is re-checked after only
-       2 minutes, so a temporary spike is not reported as an ongoing
-       outage for long (the "no service available" message). */
-    $ttl = ($c && !empty($c['ok'])) ? 1800 : 120;
+       throttles); a FAILURE is re-checked after only 20 seconds
+       (standard fix 2026-11-28, first applied in Open Code Contingent):
+       a temporary spike - e.g. a DNS hiccup of
+       api.mymemory.translated.net - must not be reported as an ongoing
+       outage for minutes ("no service available"). */
+    $ttl = ($c && !empty($c['ok'])) ? 1800 : 20;
     if ($c && ($now - $c['t']) < $ttl) {
         return !empty($c['ok']);
     }
@@ -481,7 +487,7 @@ function i18n_detect_engine() {
 /*  Small HTTP helpers (try cURL, fall back to file_get_contents).     */
 /* ------------------------------------------------------------------ */
 
-function i18n_http_get($url) {
+function i18n_http_get_once($url) {
     /* A browser-like user agent: some services answer politely only to
        a recognisable client (Google returns HTTP 429 to curl without
        one, even from browsers it stays stricter). */
@@ -490,7 +496,7 @@ function i18n_http_get($url) {
        also throttles and then needs 15 sec and more – a shorter limit cuts
        the answer off and wrongly reports "no service available". A dead
        service fails fast via the 3 sec connect timeout, and failures are
-       re-checked after just 2 minutes (see the *_available functions). */
+       re-checked after just 20 seconds (see the *_available functions). */
     $to = 20;
 
     if (function_exists('curl_init')) {
@@ -517,6 +523,17 @@ function i18n_http_get($url) {
     $body = @file_get_contents($url, false, $ctx);
     return array('ok'  => ($body !== false),
                  'body'=> ($body === false ? '' : $body));
+}
+
+function i18n_http_get($url) {
+    /* One retry on failure (standard fix 2026-11-28, first applied in
+       Open Code Contingent): single DNS hiccups of MyMemory made one
+       failed request look like a complete outage. A failed GET is
+       repeated once after ~150 ms - two attempts in total. */
+    $res = i18n_http_get_once($url);
+    if (!empty($res['ok'])) { return $res; }
+    usleep(150000);
+    return i18n_http_get_once($url);
 }
 
 function i18n_http_post_json($url, $payload) {
