@@ -36,6 +36,7 @@ your own web projcts!
 
 - **Favicon Generator** (`Favicon Maker/index.php`): Upload an image (drag & drop or file picker), choose options, generate all common favicon sizes, and download them as a single ZIP archive.
 - **Your image never leaves your computer**: Everything is processed client-side (Canvas API + JSZip). No AI, no backend, no upload.
+- **About the one external contact (Cloudflare)**: The "ZIP archive" button loads the small helper library **JSZip from the cdnjs CDN, which Cloudflare operates** - only at that moment, only the library itself, never your image data. It happens because shipping the library in every page load would slow the tool down for everyone; loading it on demand keeps the tool light and offline-capable (without internet the ZIP button shows a clear error, everything else keeps working). Everything else - upload, scaling, favicon generation - runs purely in your browser.
 - **Automatic translation**: The user interface is automatically translated into the visitor's language (see Settings). English + German are maintained by hand; other languages are translated by the engine of your choice.
 - **Settings page** (`Favicon Maker/settings/index.php`, gear icon in the header): choose the translation service – Automatic (recommended), Only LibreTranslate, Only MyMemory, Only Google Cloud Translate, or No Translation. No login required.
 - **Theme**: Light/Dark mode with CSS custom properties, persists in localStorage.
