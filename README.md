@@ -2,7 +2,7 @@
 
 Made with Open Code (AI) for the world
 
-> **Status: Early Alpha, Testing needed, Bug reports welcome, Commits appreciated**
+> **Status: Finished (1.0.0).** The client-side generator is complete and tested; bug reports and commits are still welcome.
 
 *This Program has* **NO COPYRIGHT** *protection and is* **FREE TO USE** *for*
 *everyone!*
