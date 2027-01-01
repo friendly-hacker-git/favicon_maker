@@ -17,7 +17,7 @@ Made with Open Code (AI) for the world
 This is a small tool to easily create new favicons for my projects that have a web GUI.
 If you ever feel like changing the favicons and icons my tools come with then feel free
 to use this tool to customise your own version easily the way you need it or like it for
-your own web projcts!
+your own web projects!
 
 
 
